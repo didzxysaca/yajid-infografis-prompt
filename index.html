@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografis Prompt Engineering - Few Short vs Long Prompt</title>
+  <meta name="description" content="Pelajari perbedaan antara Few Short Prompt dan Long Prompt untuk memaksimalkan hasil dari AI. Infografis lengkap dengan contoh-contoh praktis.">
+  <meta name="author" content="YAZID ALMAJID">
+  <meta name="keywords" content="prompt engineering, Few Short prompt, long prompt, AI, machine learning, tutorial">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #0a0e27;
+      --surface-color: #151933;
+      --primary-color: #00d4ff;
+      --secondary-color: #7c3aed;
+      --accent-color: #a855f7;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Background Shapes */
+    .bg-shape {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      z-index: 0;
+      animation: float-shape 20s infinite ease-in-out;
+    }
+
+    .shape1 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      top: -100px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .shape2 {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+      bottom: -50px;
+      left: -50px;
+      animation-delay: 5s;
+    }
+    
+    @keyframes float-shape {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(120deg); }
+      66% { transform: translate(-20px, 20px) rotate(240deg); }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 4rem 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background-color: rgba(0, 212, 255, 0.1);
+      border: 1px solid var(--primary-color);
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Section Styling */
+    section {
+      margin-bottom: 5rem;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      color: var(--text-primary);
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--surface-color);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+    }
+    
+    .card-bg-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 6rem;
+      opacity: 0.05;
+      color: var(--primary-color);
+      z-index: 0;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .card-title-icon.blue {
+      background: linear-gradient(135deg, var(--primary-color), #0099cc);
+    }
+    
+    .card-title-icon.purple {
+      background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .card p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .feature-list li::before {
+      content: '✦';
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    /* Code Block */
+    .code-block {
+      background-color: #0d1117;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      border: 1px solid var(--border-color);
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      color: #58a6ff;
+      position: relative;
+      overflow-x: auto;
+    }
+    
+    .code-block .tag {
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* Table */
+    .table-container {
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--surface-color);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    
+    th, td {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    thead th {
+      background-color: rgba(0, 212, 255, 0.1);
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+    
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Tips Section */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tip-card {
+      background-color: var(--surface-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .tip-card:hover {
+      border-color: var(--primary-color);
+    }
+
+    .tip-number {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--bg-color);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-color);
+      margin-top: 4rem;
+    }
+
+    .author-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .author-class {
+      color: var(--text-secondary);
+    }
+
+    .copyright {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background Shapes -->
+  <div class="bg-shape shape1"></div>
+  <div class="bg-shape shape2"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="badge">INFOGRAFIS PROMPT ENGINEERING</div>
+      <h1>Kuasai AI Melalui Prompt</h1>
+      <p>Memahami perbedaan strategi <strong>Few Short Prompt</strong> dan <strong>Long Prompt</strong> untuk hasil yang optimal.</p>
+    </header>
+
+    <!-- Introduction Section -->
+    <section>
+      <div class="card">
+        <div class="card-content">
+          <h2 class="section-title">Apa Itu Prompt?</h2>
+          <p style="font-size: 1.1rem; text-align: center;">
+            <strong>Prompt</strong> adalah instruksi yang diberikan kepada model AI untuk menghasilkan keluaran. Kualitas dan kejelasan prompt secara langsung memengaruhi kualitas respons AI. Prompt yang terstruktur dengan baik akan menghasilkan jawaban yang lebih akurat, relevan, dan sesuai dengan kebutuhan pengguna.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section>
+      <h2 class="section-title">Perbandingan Strategi Prompt</h2>
+      <div class="card-grid">
+        <!-- Few Short Prompt Card -->
+        <div class="card">
+          <div class="card-bg-icon">⚡</div>
+          <div class="card-content">
+            <div class="card-title">
+              <div class="card-title-icon blue">⚡</div>
+              <h3>Few Short Prompt</h3>
+            </div>
+            <p>
+              Pendekatan singkat dan langsung. Ideal untuk pertanyaan umum atau tugas sederhana yang tidak memerlukan konteks mendalam.
+            </p>
+            <ul class="feature-list">
+              <li>Ringkas dan efisien</li>
+              <li>Memerlukan waktu lebih sedikit</li>
+              <li>Cocok untuk eksplorasi cepat</li>
+              <li>Hasil bisa bervariasi</li>
+            </ul>
+            <div class="code-block">
+              <span class="tag"># Contoh:</span>
+              Jelaskan apa itu machine learning.
+            </div>
+          </div>
+        </div>
+
+        <!-- Long Prompt Card -->
+        <div class="card">
+          <div class="card-bg-icon">📜</div>
+          <div class="card-content">
+            <div class="card-title">
+              <div class="card-title-icon purple">📜</div>
+              <h3>Long Prompt</h3>
+            </div>
+            <p>
+              Pendekatan detail dan terstruktur. Memberikan konteks, persona, tujuan, dan parameter spesifik untuk hasil yang sangat terfokus.
+            </p>
+            <ul class="feature-list">
+              <li>Hasil lebih akurat dan spesifik</li>
+              <li>Kontrol lebih besar atas output</li>
+              <li>Konsistensi tinggi</li>
+              <li>Memerlukan lebih banyak waktu</li>
+            </ul>
+            <div class="code-block">
+              <span class="tag"># Contoh:</span>
+              <p>
+                Bertindaklah sebagai seorang guru SMA. Jelaskan machine learning kepada siswa pemula dengan bahasa sederhana. Sertakan definisi, analogi, contoh aplikasi, dan kesimpulan. Hindari jargon teknis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section>
+      <h2 class="section-title">Ringkasan Perbandingan</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Few Short Prompt</th>
+              <th>Long Prompt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Panjang</td>
+              <td>1-2 kalimat</td>
+              <td>Beberapa paragraf</td>
+            </tr>
+            <tr>
+              <td>Konteks</td>
+              <td>Minimal</td>
+              <td>Kaya & Terperinci</td>
+            </tr>
+            <tr>
+              <td>Persona</td>
+              <td>Tidak ditentukan</td>
+              <td>Peran spesifik</td>
+            </tr>
+            <tr>
+              <td>Akurasi Hasil</td>
+              <td>Bervariasi</td>
+              <td>Lebih terfokus</td>
+            </tr>
+            <tr>
+              <td>Cocok Untuk</td>
+              <td>Tugas sederhana</td>
+              <td>Tugas kompleks</td>
+            </tr>
+            <tr>
+              <td>Waktu Menulis</td>
+              <td>Sangat cepat</td>
+              <td>Lebih lama</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section>
+      <h2 class="section-title">Tips Membuat Prompt Efektif</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-number">1</div>
+          <div>
+            <strong>Tentukan Persona</strong>
+            <p>Beritahu AI untuk siapa ia berbicara (misalnya, "sebagai ahli marketing", "seperti penjelasan untuk anak-anak").</p>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">2</div>
+          <div>
+            <strong>Berikan Konteks</strong>
+            <p>Jelaskan latar belakang dan tujuan dari permintaan Anda agar AI memahami keseluruhan gambaran.</p>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">3</div>
+          <div>
+            <strong>Spesifikkan Format</strong>
+            <p>Sebutkan format output yang diinginkan, seperti "buat dalam bentuk bullet points" atau "tulis dalam email formal".</p>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">4</div>
+          <div>
+            <strong>Gunakan Contoh</strong>
+            <p>Berikan contoh konkret untuk memandu AI menghasilkan teks dengan gaya dan struktur yang Anda inginkan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="author-name">YAZID ALMAJID (35)</div>
+      <div class="author-class">X TPM 2</div>
+      <p class="copyright">© 2025 - Infografis Prompt Engineering</p>
+    </footer>
+  </div>
+</body>
+</html>
